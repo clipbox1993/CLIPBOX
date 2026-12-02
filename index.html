@@ -4,111 +4,144 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CLIPBOX | Crea clips inteligentes</title>
+<title>CLIPBOX | Clips inteligentes</title>
 <style>
 *{box-sizing:border-box}
 body{
-  margin:0;background:#090d18;color:#fff;
-  font-family:Arial,sans-serif;
+ margin:0;background:#090d18;color:white;
+ font-family:Arial,sans-serif;
 }
 header{
-  padding:22px 7%;display:flex;justify-content:space-between;
-  align-items:center;border-bottom:1px solid #20283a;
+ padding:22px 7%;border-bottom:1px solid #293348;
 }
-.logo{font-size:26px;font-weight:900;letter-spacing:2px}
+.logo{font-size:27px;font-weight:900}
 .logo span{color:#6d75ff}
 .tag{color:#a6aec2;font-size:12px}
-main{max-width:850px;margin:55px auto;padding:20px}
-h1{font-size:38px;margin-bottom:10px}
-p{color:#a6aec2;line-height:1.6}
+main{max-width:850px;margin:35px auto;padding:20px}
+h1{font-size:38px;margin-bottom:12px}
+p{color:#aab3c5;line-height:1.7}
 .panel{
-  background:#131a2b;border:1px solid #27334c;
-  border-radius:16px;padding:24px;margin-top:25px;
+ background:#131b2d;border:1px solid #303c54;
+ border-radius:18px;padding:25px;margin-top:25px;
 }
+h2{font-size:23px}
+label{display:block;font-weight:bold;margin:22px 0 12px}
 .upload{
-  display:block;text-align:center;padding:35px 15px;
-  border:2px dashed #5364a0;border-radius:12px;
-  cursor:pointer;background:#10172a;
+ display:block;text-align:center;padding:35px 15px;
+ border:2px dashed #656dff;border-radius:14px;
+ cursor:pointer;background:#0c1322;
 }
-.upload strong{display:block;font-size:19px;margin-bottom:10px}
-input[type=file]{display:none}
-label{display:block;margin:20px 0 9px;font-weight:bold}
+.upload strong{font-size:20px}
+.upload input{display:none}
+video{width:100%;margin-top:18px;border-radius:12px;background:#000}
 select,textarea{
-  width:100%;padding:14px;border-radius:9px;
-  border:1px solid #34415e;background:#0b1221;
-  color:white;font-size:15px;
+ width:100%;padding:16px;background:#0b1221;
+ color:white;border:1px solid #39455d;
+ border-radius:10px;font-size:16px;
 }
-textarea{min-height:90px;resize:vertical}
+textarea{min-height:120px;resize:vertical}
 button{
-  width:100%;padding:16px;margin-top:22px;
-  border:0;border-radius:10px;background:#656dff;
-  color:white;font-size:16px;font-weight:bold;
+ width:100%;padding:18px;margin-top:25px;
+ border:0;border-radius:12px;
+ background:#6268ff;color:white;
+ font-size:18px;font-weight:bold;
+ cursor:pointer;
 }
 button:disabled{opacity:.5}
-#preview{width:100%;max-height:350px;margin-top:20px;border-radius:10px;display:none;background:#000}
-#status{margin-top:15px;color:#aab5ff;font-size:14px}
+#status{
+ margin-top:20px;padding:16px;
+ background:#0b1221;border-radius:10px;
+ line-height:1.7;display:none;
+}
 footer{text-align:center;color:#68738a;padding:35px;font-size:12px}
 </style>
 </head>
 <body>
+
 <header>
-  <div class="logo">CLIP<span>BOX</span></div>
-  <div class="tag">INTELIGENCIA CREATIVA</div>
+ <div class="logo">CLIP<span>BOX</span></div>
+ <div class="tag">INTELIGENCIA CREATIVA</div>
 </header>
+
 <main>
-  <h1>Convierte tus videos en clips.</h1>
-  <p>Prepara tus videos para crear contenido corto y compartirlo en tus redes sociales.</p>
+ <h1>Convierte tus videos en clips.</h1>
+ <p>Prepara tus videos largos para crear contenido corto y compartirlo en tus redes sociales.</p>
 
-  <section class="panel">
-    <h2>01. Sube tu video</h2>
-    <label class="upload" for="video">
-      <strong>＋ Selecciona un video</strong>
-      <span class="tag">MP4, MOV o WEBM</span>
-    </label>
-    <input id="video" type="file" accept="video/mp4,video/quicktime,video/webm">
-    <video id="preview" controls></video>
-    <div id="status"></div>
+ <section class="panel">
+  <h2>01. Sube tu video</h2>
 
-    <label for="format">02. Formato del clip</label>
-    <select id="format">
-      <option value="9:16">Vertical 9:16 – TikTok / Reels</option>
-      <option value="1:1">Cuadrado 1:1 – Instagram</option>
-      <option value="16:9">Horizontal 16:9 – YouTube</option>
-    </select>
+  <label class="upload" for="video">
+   <strong>+ Selecciona un video</strong>
+   <p>MP4, MOV o WEBM</p>
+   <input id="video" type="file" accept="video/mp4,video/quicktime,video/webm">
+  </label>
 
-    <label for="instructions">03. ¿Qué clips quieres encontrar?</label>
-    <textarea id="instructions" placeholder="Ejemplo: encuentra los momentos más interesantes, divertidos o importantes..."></textarea>
+  <div id="filename"></div>
+  <video id="preview" controls style="display:none"></video>
 
-    <button id="prepare">Preparar mi proyecto</button>
-    <div id="result"></div>
-  </section>
+  <h2>02. Formato del clip</h2>
+  <label for="format">Selecciona el formato</label>
+  <select id="format">
+   <option value="9:16">Vertical 9:16 - TikTok / Reels / Shorts</option>
+   <option value="1:1">Cuadrado 1:1 - Instagram</option>
+   <option value="16:9">Horizontal 16:9 - YouTube</option>
+  </select>
+
+  <h2>03. ¿Qué clips quieres encontrar?</h2>
+  <label for="instructions">Describe los momentos que buscas</label>
+  <textarea id="instructions" placeholder="Ejemplo: encuentra los momentos más interesantes, divertidos, polémicos o importantes del video..."></textarea>
+
+  <button id="prepare">Preparar mi proyecto</button>
+
+  <div id="status"></div>
+ </section>
 </main>
-<footer>CLIPBOX © 2026 · Tu contenido, tus mejores momentos.</footer>
+
+<footer>CLIPBOX © 2026 | Crea contenido inteligente</footer>
+
 <script>
-const video=document.getElementById('video');
+const videoInput=document.getElementById('video');
 const preview=document.getElementById('preview');
+const filename=document.getElementById('filename');
+const prepare=document.getElementById('prepare');
 const status=document.getElementById('status');
-const result=document.getElementById('result');
+
 let videoURL=null;
 
-video.addEventListener('change',()=>{
-  const file=video.files[0];
-  if(!file)return;
-  if(videoURL)URL.revokeObjectURL(videoURL);
-  videoURL=URL.createObjectURL(file);
-  preview.src=videoURL;
-  preview.style.display='block';
-  status.textContent='Video seleccionado: '+file.name;
-  result.textContent='';
+videoInput.addEventListener('change',()=>{
+ const file=videoInput.files[0];
+ if(!file)return;
+
+ if(videoURL)URL.revokeObjectURL(videoURL);
+
+ videoURL=URL.createObjectURL(file);
+ preview.src=videoURL;
+ preview.style.display='block';
+
+ filename.textContent='Video seleccionado: '+file.name;
+ status.style.display='none';
 });
 
-document.getElementById('prepare').addEventListener('click',()=>{
-  if(!video.files.length){
-    result.textContent='Primero debes seleccionar un video.';
-    return;
-  }
-  result.textContent='¡Proyecto preparado! En la siguiente etapa conectaremos el motor de inteligencia artificial para detectar y generar clips automáticamente.';
+prepare.addEventListener('click',()=>{
+ const file=videoInput.files[0];
+ const instructions=document.getElementById('instructions').value;
+ const format=document.getElementById('format').value;
+
+ if(!file){
+  alert('Primero selecciona un video.');
+  return;
+ }
+
+ status.style.display='block';
+ status.innerHTML=
+ '<strong>¡Proyecto preparado!</strong><br><br>'+
+ 'Archivo: '+file.name+'<br>'+
+ 'Formato: '+format+'<br>'+
+ 'Tamaño: '+(file.size/1024/1024).toFixed(2)+' MB<br>'+
+ 'Objetivo: '+(instructions||'Encontrar los mejores momentos')+
+ '<br><br>El siguiente paso será conectar el motor de inteligencia artificial para analizar el video y generar los clips.';
 });
 </script>
+
 </body>
 </html>
